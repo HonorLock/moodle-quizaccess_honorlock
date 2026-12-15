@@ -3,3 +3,6 @@
 /.idea
 .DS_Store
 .vscode
+
+# Claude Code local settings (may hold approved commands)
+.claude/settings.local.json

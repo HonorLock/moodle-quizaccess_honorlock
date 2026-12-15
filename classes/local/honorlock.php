@@ -166,7 +166,8 @@ class honorlock {
         $result = $this->honorlockapi->send_request('post', $api, $payload, $responsecode);
         // Note this returns 201 only, but we need 200 because Moodle curl mocking is not great.
         if (($responsecode != 201 && $responsecode != 200) || !isset($result->data->event_type)) {
-            if ($responsecode != 409) { // Do not log, we will continue right after this.
+            // Do not log a 409, we will continue right after this.
+            if ($responsecode != 409) {
                 self::error_log('begin_session', $result, $responsecode);
             }
             return false;
@@ -221,7 +222,8 @@ class honorlock {
         $result = $this->honorlockapi->send_request('post', $api, $payload, $responsecode);
         // Note this returns 201 only, but we need 200 because Moodle curl mocking is not great.
         if (($responsecode != 201 && $responsecode != 200) || !isset($result->data->event_type)) {
-            if ($responsecode != 409) { // This might be called after the session was already ended by other means.
+            // Do not log a 409, this might be called after the session was already ended by other means.
+            if ($responsecode != 409) {
                 self::error_log('end_session', $result, $responsecode);
             }
             return false;
